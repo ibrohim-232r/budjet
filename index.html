@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный бюджет</title>
+  <link rel="stylesheet" href="./index.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Личный бюджет</h1>
+      <button id="toggle-theme">Тёмная/Светлая</button>
+    </header>
+
+    <!-- Форма добавления -->
+    <form id="transaction-form">
+      <select id="type" required>
+        <option value="">Тип</option>
+        <option value="income">Доход</option>
+        <option value="expense">Расход</option>
+      </select>
+      <input type="number" id="amount" placeholder="Сумма" min="0" required>
+      <select id="category" required>
+        <option value="">Категория</option>
+        <option value="food">Еда</option>
+        <option value="transport">Транспорт</option>
+        <option value="entertainment">Развлечения</option>
+        <option value="other">Другое</option>
+      </select>
+      <input type="date" id="date" required>
+      <input type="text" id="note" placeholder="Заметка">
+      <button type="submit">Добавить</button>
+      <p id="form-error"></p>
+    </form>
+
+    <!-- Баланс -->
+    <div id="balance-card">
+      <h2>Баланс: <span id="balance">0</span> ₽</h2>
+      <p>Доходы: <span id="income-total">0</span> ₽ | Расходы: <span id="expense-total">0</span> ₽</p>
+    </div>
+
+    <!-- Фильтры -->
+    <div id="filters">
+      <input type="text" id="search" placeholder="Поиск">
+      <select id="filter-category">
+        <option value="">Все категории</option>
+        <option value="food">Еда</option>
+        <option value="transport">Транспорт</option>
+        <option value="entertainment">Развлечения</option>
+        <option value="other">Другое</option>
+      </select>
+      <button id="apply-filters">Применить фильтры</button>
+    </div>
+
+    <!-- Списки транзакций -->
+    <div class="lists">
+      <div>
+        <h3>Доходы</h3>
+        <ul id="income-list"></ul>
+      </div>
+      <div>
+        <h3>Расходы</h3>
+        <ul id="expense-list"></ul>
+      </div>
+    </div>
+
+    <!-- Графики -->
+    <canvas id="category-chart" height="200"></canvas>
+    <canvas id="month-chart" height="200"></canvas>
+
+  </div>
+  <script src="./index.js"></script>
+</body>
+</html>
