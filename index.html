@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="./index.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+<link rel="manifest" href="manifest.json">
 <body>
   <div class="container">
 
@@ -32,6 +33,14 @@
       </select>
       <input type="date" id="date" required>
       <input type="text" id="note" placeholder="Заметка">
+
+      <select id="repeat">
+        <option value="">Без повтора</option>
+        <option value="daily">Каждый день</option>
+        <option value="weekly">Каждую неделю</option>
+        <option value="monthly">Каждый месяц</option>
+      </select>
+
       <button type="submit">Добавить</button>
       <p id="form-error"></p>
     </form>
@@ -75,3 +84,4 @@
   <script src="./index.js"></script>
 </body>
 </html>
+
